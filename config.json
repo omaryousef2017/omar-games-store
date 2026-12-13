@@ -19,7 +19,12 @@
     "name": "Dr. Yousef",
     "role": "مطوّر الاستور وألعابه",
     "bio": "بيبني ألعاب وتطبيقات ويب عربية من مصر. لو عندك فكرة لعبة أو لقيت مشكلة، ابعتلي من هنا.",
-    "links": []
+    "links": [
+      {
+        "label": "واتساب",
+        "url": "https://wa.me/201015986187?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%AF.%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%AC%D8%A7%D9%8A%20%D9%85%D9%86%20Omar%20Games%20Store"
+      }
+    ]
   },
   "supabase": {
     "url": "https://yefejuqoeunlkdqmplwl.supabase.co",
