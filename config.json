@@ -22,11 +22,11 @@
     "links": []
   },
   "supabase": {
-    "url": "",
+    "url": "https://yefejuqoeunlkdqmplwl.supabase.co",
     "anonKey": ""
   },
   "github": {
-    "owner": "",
+    "owner": "omaryousef2017",
     "repo": "omar-games-store",
     "branch": "main",
     "path": "config.json"

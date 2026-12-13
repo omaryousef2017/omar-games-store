@@ -133,6 +133,24 @@ textarea{resize:vertical;min-height:96px}
 .warnline svg{color:var(--bronze);margin-top:3px}
 @media (max-width:760px){.steps{grid-template-columns:1fr}.steps li+li{border-inline-start:0;border-top:1px dashed var(--line)}}
 
+/* ---------- leaderboard ---------- */
+.board{padding:56px 0 0}
+.lb{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--line)}
+.lb li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;grid-template-areas:"rk nm pt" "rk dv pt";align-items:center;column-gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.lb .rk{grid-area:rk;font-family:var(--disp);font-size:1.5rem;color:var(--faint);text-align:center}
+.lb b{grid-area:nm;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .dv{grid-area:dv;color:var(--faint);font-size:.84rem}
+.lb .pt{grid-area:pt;font-weight:700;font-variant-numeric:tabular-nums}
+.lb .pt small{color:var(--mut);font-weight:400}
+.lb .own{color:var(--bronze);font-weight:500;font-size:.78rem}
+.lb .top1 .rk{color:var(--sodium-hi)}.lb .top2 .rk{color:#dfe7e6}.lb .top3 .rk{color:var(--bronze)}
+@media (max-width:700px){.lb{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl table{width:100%;border-collapse:collapse;font-size:.9rem;white-space:nowrap}
+.tbl th,.tbl td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl th{color:var(--mut);font-weight:500;background:var(--asphalt);position:sticky;top:0}
+.tbl tr:last-child td{border-bottom:0}
+
 /* ---------- games ---------- */
 .games{padding:56px 0 24px}
 .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
@@ -210,7 +228,7 @@ dialog .lead{margin:0 0 18px;color:var(--mut);font-size:.94rem}
 .ad-tabs button{border:0;background:transparent;color:var(--mut);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;white-space:nowrap}
 .ad-tabs button[aria-selected="true"]{background:var(--sodium);color:var(--sodium-ink)}
 .ad-body{flex:1;overflow:auto;padding:24px 20px 60px}
-.ad-body section{max-width:760px;margin:0 auto}
+.ad-body section{max-width:860px;margin:0 auto}
 .ad-body h4{font-size:1.05rem;margin:26px 0 12px}
 .ad-body h4:first-child{margin-top:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
@@ -300,6 +318,11 @@ dialog .lead{margin:0 0 18px;color:var(--mut);font-size:.94rem}
  <p class="warnline"><svg class="i"><use href="#i-shield"/></svg><span>ممكن Play Protect يحذّرك لأن اللعبة مش من المتجر. ده طبيعي لأي تطبيق متنزّل من برّه، تقدر تدوس «تفاصيل أكتر» ثم «التسطيب على أي حال».</span></p>
 </div></section>
 
+<section class="board" id="board" hidden aria-labelledby="lb-h"><div class="wrap">
+ <div class="sec-h"><div><h2 id="lb-h">أبطال October Rider</h2><p>أعلى ١٠ كباتن في النقط، من حساباتهم في اللعبة.</p></div></div>
+ <ol class="lb" id="lb-list"></ol>
+</div></section>
+
 <section class="games" id="games" aria-labelledby="g-h"><div class="wrap">
  <div class="sec-h"><div><h2 id="g-h">العب من المتصفح</h2><p id="g-count">من غير تحميل ولا تسجيل.</p></div></div>
  <div class="tools">
@@ -372,6 +395,8 @@ dialog .lead{margin:0 0 18px;color:var(--mut);font-size:.94rem}
  <div class="ad-tabs" role="tablist">
   <button role="tab" data-tab="rel" aria-selected="true">الإصدار</button>
   <button role="tab" data-tab="sta" aria-selected="false">الإحصائيات</button>
+  <button role="tab" data-tab="pls" aria-selected="false">اللاعبين <span id="pl-n"></span></button>
+  <button role="tab" data-tab="ads" aria-selected="false">الإعلانات</button>
   <button role="tab" data-tab="rep" aria-selected="false">البلاغات <span id="rep-n"></span></button>
   <button role="tab" data-tab="gam" aria-selected="false">الألعاب</button>
   <button role="tab" data-tab="set" aria-selected="false">الإعدادات</button>
@@ -406,6 +431,17 @@ dialog .lead{margin:0 0 18px;color:var(--mut);font-size:.94rem}
   <section data-pane="rep" hidden>
    <div class="row" style="justify-content:space-between;align-items:center;margin:0 0 16px"><h4 style="margin:0">البلاغات والاقتراحات</h4><div class="seg" id="rp-filter"><button type="button" data-f="new" aria-pressed="true">جديدة</button><button type="button" data-f="done" aria-pressed="false">اتحلت</button><button type="button" data-f="all" aria-pressed="false">الكل</button></div></div>
    <div id="rp-list"></div>
+  </section>
+
+  <section data-pane="pls" hidden>
+   <div class="row" style="justify-content:space-between;align-items:center;margin:0 0 16px"><h4 style="margin:0">لاعبين October Rider</h4><button class="btn sm" type="button" onclick="loadPlayers()">تحديث</button></div>
+   <div id="pl-list"></div>
+  </section>
+
+  <section data-pane="ads" hidden>
+   <div class="row" style="justify-content:space-between;align-items:center;margin:0"><h4 style="margin:0">إعلانات October Rider</h4><button class="btn sm" type="button" onclick="loadAds()">تحديث</button></div>
+   <div class="kpis" id="ad-k"></div>
+   <div id="ad-list"></div>
   </section>
 
   <section data-pane="gam" hidden>
@@ -491,8 +527,8 @@ var DEFAULT_CFG={
   apk_url:"",play_url:"https://october-rider.onrender.com",
   changelog:["صوت موتور جديد أهدى، وبيتغيّر مع كل غيار","لبس واقعي للطيار وضابط المرور","أسفلت ورصيف ورمل بتفاصيل أدق","حوارات بالمصري عند الاستلام والتسليم"]},
  developer:{name:"Dr. Yousef",role:"مطوّر الاستور وألعابه",bio:"بيبني ألعاب وتطبيقات ويب عربية من مصر. لو عندك فكرة لعبة أو لقيت مشكلة، ابعتلي من هنا.",links:[]},
- supabase:{url:"",anonKey:""},
- github:{owner:"",repo:"",branch:"main",path:"config.json"}
+ supabase:{url:"https://yefejuqoeunlkdqmplwl.supabase.co",anonKey:""},
+ github:{owner:"omaryousef2017",repo:"omar-games-store",branch:"main",path:"config.json"}
 };
 var CFG=JSON.parse(JSON.stringify(DEFAULT_CFG)),GLOBAL={},SESSION=null,GH_TOK_KEY="omar_gh_token",SESS_KEY="omar_admin_session";
 var FEAT_ID="October Rider";
@@ -513,10 +549,17 @@ function track(kind,game){if(!sb())return;try{sbFetch("/rest/v1/events",{method:
 function loadConfig(){
  return fetch("config.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(function(j){CFG=merge(JSON.parse(JSON.stringify(DEFAULT_CFG)),j||{})}).catch(function(){})
-  .then(function(){paintFeatured();paintDev();loadGlobal()})}
+  .then(function(){paintFeatured();paintDev();loadGlobal();loadBoard()})}
 function loadGlobal(){if(!sb())return;
  sbFetch("/rest/v1/rpc/public_counts",{method:"POST",body:"{}"}).then(function(rows){GLOBAL={};
   (rows||[]).forEach(function(r){GLOBAL[r.kind+"|"+r.game]=Number(r.n)||0});render();paintFeatured()}).catch(function(){})}
+
+// ---------- public leaderboard (October Rider players, from the game server's data in Supabase) ----------
+function loadBoard(){if(!sb())return;
+ sbFetch("/rest/v1/rpc/rider_leaderboard",{method:"POST",body:JSON.stringify({lim:10})}).then(function(rows){rows=(rows||[]).filter(function(r){return r&&r.name});
+  if(!rows.length){$("board").hidden=true;return}
+  $("lb-list").innerHTML=rows.map(function(r,i){return'<li'+(i<3?' class="top'+(i+1)+'"':'')+'><span class="rk">'+toArDigits(i+1)+'</span><b>'+esc(r.name)+(r.owner?' <small class="own">المطوّر</small>':'')+'</b><span class="pt">'+fmtN(Math.round(r.points))+' <small>نقطة</small></span><span class="dv">'+fmtN(Math.round(r.deliveries))+' توصيلة</span></li>'}).join("");
+  $("board").hidden=false}).catch(function(){$("board").hidden=true})}
 
 // ---------- featured ----------
 var isAndroid=/Android/i.test(navigator.userAgent),isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -643,7 +686,7 @@ $("ad-out").onclick=function(){SESSION=null;try{sessionStorage.removeItem(SESS_K
 $("ad").addEventListener("close",function(){render()});
 function tab(n){[].forEach.call(document.querySelectorAll(".ad-tabs [data-tab]"),function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")==n)});
  [].forEach.call(document.querySelectorAll("[data-pane]"),function(p){p.hidden=p.getAttribute("data-pane")!=n});
- if(n=="sta")loadStats();if(n=="rep")loadReports();if(n=="gam")paintLocalGames()}
+ if(n=="sta")loadStats();if(n=="rep")loadReports();if(n=="gam")paintLocalGames();if(n=="pls")loadPlayers();if(n=="ads")loadAds()}
 document.querySelector(".ad-tabs").addEventListener("click",function(e){var b=e.target.closest("[data-tab]");if(b)tab(b.getAttribute("data-tab"))});
 function fillForms(){var f=CFG.featured,d=CFG.developer,g=CFG.github,s=CFG.supabase;
  $("c-ver").value=f.version||"";$("c-build").value=f.build||"";$("c-date").value=f.date||"";$("c-size").value=f.size||"";$("c-min").value=f.minAndroid||"";
@@ -709,6 +752,27 @@ function paintReports(){var n=REPORTS.filter(function(r){return r.status!="done"
 $("rp-list").addEventListener("click",function(e){var b=e.target.closest("[data-rid]");if(!b)return;b.disabled=true;var id=b.getAttribute("data-rid"),to=b.getAttribute("data-to");
  sbFetch("/rest/v1/reports?id=eq."+id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:to})},true)
  .then(function(){REPORTS.forEach(function(r){if(r.id==id)r.status=to});paintReports()}).catch(function(){b.disabled=false;alert("التحديث فشل. جرّب تاني.")})});
+
+// October Rider players (admin)
+function loadPlayers(){var el=$("pl-list");if(needAuth(el))return;el.innerHTML='<p class="empty">بيحمّل…</p>';
+ sbFetch("/rest/v1/rpc/rider_players_admin",{method:"POST",body:JSON.stringify({lim:200})},true).then(function(rows){rows=rows||[];
+  $("pl-n").textContent=rows.length?"("+toArDigits(rows.length)+")":"";
+  el.innerHTML=rows.length?'<div class="tbl"><table><thead><tr><th>#</th><th>اللاعب</th><th>نقط</th><th>توصيلات</th><th>فلوس</th><th>أطول سلسلة</th><th>الحساب</th><th>آخر تحديث</th></tr></thead><tbody>'+rows.map(function(r,i){
+   return'<tr><td>'+toArDigits(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+fmtN(Math.round(r.points))+'</td><td>'+fmtN(Math.round(r.deliveries))+'</td><td>'+fmtN(Math.round(r.earned))+'</td><td>'+fmtN(Math.round(r.best_streak))+'</td><td>'+(r.has_account=="google"?"جوجل":r.has_account=="phone"?"موبايل":"—")+'</td><td>'+esc(r.updated_at?fmtDate(r.updated_at):"—")+'</td></tr>'}).join("")+'</tbody></table></div>'
+  :'<p class="empty">لسه مفيش لاعبين متسجلين. أول ما سيرفر اللعبة يتوصل بـ Supabase والناس تعمل حسابات، هيظهروا هنا.</p>'})
+ .catch(function(e){authErr(e,el)})}
+// October Rider ads (admin)
+var SLOT_AR={loading:"شاشة التحميل",menu:"القائمة الرئيسية",pause:"الإيقاف",end:"النهاية",garage:"الجراج",settings:"الإعدادات",reward:"المكافأة",checkpoint:"الكمين",other:"تانية"};
+function loadAds(){var el=$("ad-list"),k=$("ad-k");if(needAuth(el)){k.innerHTML="";return}el.innerHTML='<p class="empty">بيحمّل…</p>';
+ sbFetch("/rest/v1/rpc/rider_ad_stats",{method:"POST",body:"{}"},true).then(function(rows){rows=rows||[];
+  var v=0,c=0;rows.forEach(function(r){v+=+r.views||0;c+=+r.clicks||0});
+  k.innerHTML='<div class="kpi"><b>'+fmtN(v)+'</b><span>مرة ظهور</span></div><div class="kpi"><b>'+fmtN(c)+'</b><span>ضغطة</span></div><div class="kpi"><b>'+(v?toArDigits((c/v*100).toFixed(1))+'٪':'—')+'</b><span>نسبة الضغط</span></div>';
+  el.innerHTML=rows.length?rows.map(function(r){var vv=+r.views||0,cc=+r.clicks||0,sl=r.slots||{};
+   return'<article class="rep"><header><b style="color:var(--tx)">'+esc(r.title||("إعلان "+r.id))+'</b>'+(r.active?'':'<span class="pill">متوقف</span>')+'<span>'+(r.last_at?"آخر ظهور "+esc(fmtDate(r.last_at)):"")+'</span></header>'+
+   '<p style="margin:0 0 8px"><b>'+fmtN(vv)+'</b> ظهور · <b>'+fmtN(cc)+'</b> ضغطة · '+(vv?toArDigits((cc/vv*100).toFixed(1))+'٪':'—')+'</p>'+
+   '<div class="links">'+Object.keys(sl).map(function(s){return'<span class="pill">'+esc(SLOT_AR[s]||s)+': '+fmtN(sl[s].view)+' / '+fmtN(sl[s].click)+'</span>'}).join("")+'</div></article>'}).join("")
+  :'<p class="empty">لسه مفيش ظهور مسجّل. العدّ بيبدأ من إصدار اللعبة 24.4.0 لما سيرفرها يتوصل بـ Supabase.</p>'})
+ .catch(function(e){k.innerHTML="";authErr(e,el)})}
 
 // local games tab
 function paintLocalGames(){$("lg-list").innerHTML=games.map(function(g){return'<div class="lg-item"><span class="e">'+esc(g.emoji||"🎮")+'</span><div><b>'+esc(g.title)+'</b><br><small>'+esc(g.category||"")+' · '+fmtN(g.plays||0)+' مرة على الجهاز ده</small></div><button class="btn sm" type="button" data-open="'+g.id+'">افتح</button></div>'}).join("")}
