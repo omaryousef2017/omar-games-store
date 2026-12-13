@@ -1,0 +1,34 @@
+{
+  "featured": {
+    "title": "October Rider",
+    "version": "24.2.0",
+    "build": 40,
+    "date": "2026-12-13",
+    "size": "",
+    "minAndroid": "5.1",
+    "apk_url": "",
+    "play_url": "https://october-rider.onrender.com",
+    "changelog": [
+      "صوت موتور جديد أهدى، وبيتغيّر مع كل غيار",
+      "لبس واقعي للطيار وضابط المرور",
+      "أسفلت ورصيف ورمل بتفاصيل أدق",
+      "حوارات بالمصري عند الاستلام والتسليم"
+    ]
+  },
+  "developer": {
+    "name": "Dr. Yousef",
+    "role": "مطوّر الاستور وألعابه",
+    "bio": "بيبني ألعاب وتطبيقات ويب عربية من مصر. لو عندك فكرة لعبة أو لقيت مشكلة، ابعتلي من هنا.",
+    "links": []
+  },
+  "supabase": {
+    "url": "",
+    "anonKey": ""
+  },
+  "github": {
+    "owner": "",
+    "repo": "omar-games-store",
+    "branch": "main",
+    "path": "config.json"
+  }
+}
