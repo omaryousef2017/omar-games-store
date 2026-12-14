@@ -1,18 +1,19 @@
 {
   "featured": {
     "title": "October Rider",
-    "version": "24.5.0",
-    "build": 43,
+    "version": "24.5.1",
+    "build": 44,
     "date": "2026-12-14",
-    "size": "",
+    "size": "22.1 MB",
     "minAndroid": "5.1",
     "apk_url": "https://github.com/omaryousef2017/omar-games-store/releases/latest/download/october-rider.apk",
     "play_url": "https://october-rider.onrender.com",
     "changelog": [
-      "صوت موتور جديد أهدى، وبيتغيّر مع كل غيار",
-      "لبس واقعي للطيار وضابط المرور",
-      "أسفلت ورصيف ورمل بتفاصيل أدق",
-      "حوارات بالمصري عند الاستلام والتسليم"
+      "الإعلانات والرسائل والمحلات بقت تظهر على الموبايل حتى لو السيرفر نايم",
+      "صوت الموتور بقى أعلى وأوضح",
+      "أزرار تحكم جديدة بشكل موتوسيكل",
+      "شخصية اللاعب على الموبايل بقت زي الكمبيوتر",
+      "الصوت بيقف لما تخرج من اللعبة"
     ]
   },
   "developer": {
