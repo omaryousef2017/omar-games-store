@@ -1,17 +1,17 @@
 {
   "featured": {
     "title": "October Rider",
-    "version": "24.7.1",
-    "build": 47,
+    "version": "24.8.0",
+    "build": 48,
     "date": "2026-12-16",
-    "size": "22.1 MB",
+    "size": "26.1 MB",
     "minAndroid": "5.1",
     "apk_url": "https://github.com/omaryousef2017/omar-games-store/releases/latest/download/october-rider.apk",
     "play_url": "https://october-rider.onrender.com",
     "changelog": [
+      "التحذيرات والزبون والسواقين بقوا بيتكلموا مصري بصوت حقيقي 🗣️",
       "إعلان شاشة التحميل أكبر وأوضح",
-      "تقدمك بيتحفظ ويتربط صح بين كل أجهزتك",
-      "المدينة اتملت: أكشاك وأسوار وعربيات راكنة ومواقع بناء"
+      "تقدمك بيتحفظ ويتربط صح بين كل أجهزتك"
     ]
   },
   "developer": {
