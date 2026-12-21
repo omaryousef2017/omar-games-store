@@ -1,14 +1,15 @@
 {
   "featured": {
     "title": "October Rider",
-    "version": "24.9.1",
-    "build": 50,
+    "version": "24.10.0",
+    "build": 51,
     "date": "2026-12-21",
     "size": "26.1 MB",
     "minAndroid": "5.1",
     "apk_url": "https://github.com/omaryousef2017/omar-games-store/releases/latest/download/october-rider.apk",
     "play_url": "https://october-rider.onrender.com",
     "changelog": [
+      "أصوات الشارع: زحمة وكلاكسات ودوشة السوق وعربيات الأكل 🏙️",
       "إصلاح الشجر اللي كان بيظهر أسود 🌳",
       "المدينة اتملت: عربيات فول وأكل، أسواق، مواقف أتوبيس، ميكروباصات، ومولات 🛍️",
       "التحذيرات والزبون والسواقين بيتكلموا مصري بصوت حقيقي 🗣️"
