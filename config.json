@@ -1,14 +1,16 @@
 {
   "featured": {
     "title": "October Rider",
-    "version": "24.11.0",
-    "build": 52,
+    "version": "24.12.0",
+    "build": 53,
     "date": "2026-12-21",
-    "size": "26.4 MB",
+    "size": "26.9 MB",
     "minAndroid": "5.1",
     "apk_url": "https://github.com/omaryousef2017/omar-games-store/releases/latest/download/october-rider.apk",
     "play_url": "https://october-rider.onrender.com",
     "changelog": [
+      "شخصية جديدة للاعب: راجل دليفري بدقن وجاكيت عاكس 🧔",
+      "إشارات الإيد بقت طبيعية: سلام وتحية وتمام 👋",
       "صور جديدة على لوحات الطرق: كشري وفول وعصير وأهرامات 🪧",
       "إعلانات المطوّر Dr. Yousef في شوارع المدينة 👨‍💻",
       "أصوات الشارع: زحمة وكلاكسات ودوشة السوق وعربيات الأكل 🏙️",
